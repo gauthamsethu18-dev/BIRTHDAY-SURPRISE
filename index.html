@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Birthday Surprise ❤️</title>
+
+<style>
+*{box-sizing:border-box}
+
+html,body{
+margin:0;
+width:100%;
+height:100%;
+background:#030507;
+color:white;
+font-family:Georgia,"Times New Roman",serif;
+}
+
+body{overflow:hidden}
+
+.password-screen{
+position:fixed;
+inset:0;
+z-index:9999;
+display:flex;
+align-items:center;
+justify-content:center;
+padding:25px;
+background:radial-gradient(circle,#17131b,#050506 55%,#000);
+text-align:center;
+}
+
+.password-box{
+width:min(90vw,430px);
+padding:40px 28px;
+border:1px solid rgba(255,255,255,.2);
+border-radius:28px;
+background:rgba(255,255,255,.05);
+}
+
+.lock{
+font-size:50px;
+margin-bottom:15px;
+}
+
+.password-box h1{
+font-size:48px;
+margin:10px 0;
+}
+
+.password-box p{
+color:#ccc;
+line-height:1.7;
+}
+
+#password{
+width:100%;
+padding:15px;
+margin-top:10px;
+border-radius:30px;
+border:1px solid rgba(255,255,255,.3);
+background:#111;
+color:white;
+text-align:center;
+font-size:16px;
+outline:none;
+}
+
+button{
+border:1px solid rgba(255,255,255,.45);
+background:rgba(255,255,255,.08);
+color:white;
+padding:14px 28px;
+border-radius:40px;
+font-size:15px;
+cursor:pointer;
+margin-top:25px;
+}
+
+button:hover{
+background:white;
+color:#050505;
+}
+
+.error{
+display:none;
+color:#ff8795;
+font-family:Arial,sans-serif;
+font-size:13px;
+margin-top:15px;
+}
+
+.page{
+position:fixed;
+inset:0;
+width:100%;
+height:100vh;
+display:none;
+align-items:center;
+justify-content:center;
+text-align:center;
+padding:25px;
+overflow-y:auto;
+}
+
+.page.active{
+display:flex;
+animation:pageIn 1s ease forwards;
+}
+
+.content{
+width:100%;
+max-width:760px;
+margin:auto;
+}
+
+.small-title{
+font-family:Arial,sans-serif;
+font-size:12px;
+letter-spacing:4px;
+text-transform:uppercase;
+color:#b8c9ff;
+margin-bottom:25px;
+}
+
+h2{
+font-size:clamp(28px,7vw,52px);
+line-height:1.2;
+}
+
+p{
+font-size:18px;
+line-height:1.8;
+}
+
+/* PAGE 1 */
+
+#page1{
+background:radial-gradient(circle at center,#17131b,#050506 55%,#000);
+}
+
+.surprise-title{
+font-size:clamp(40px,10vw,78px);
+letter-spacing:2px;
+}
+
+.heart{
+font-size:80px;
+color:#ff263d;
+animation:heartBlink 1.4s infinite;
+margin:15px;
+}
+
+.panda{
+position:absolute;
+font-size:50px;
+animation:pandaFloat 4s infinite;
+}
+
+.panda.one{left:7%;top:15%}
+.panda.two{right:7%;top:22%}
+.panda.three{left:10%;bottom:14%}
+.panda.four{right:10%;bottom:12%}
+
+/* PAGE 2 */
+
+#page2{
+background:radial-gradient(circle at center,#07172f,#030811 50%,#000);
+}
+
+.number24{
+font-family:Arial,sans-serif;
+font-weight:800;
+font-size:clamp(120px,34vw,280px);
+line-height:.85;
+color:#5ca8ff;
+text-shadow:0 0 15px #247cff,0 0 40px rgba(36,124,255,.6);
+}
+
+.wait-text{
+margin-top:35px;
+color:#b8cfff;
+letter-spacing:3px;
+font-family:Arial,sans-serif;
+font-size:13px;
+}
+
+/* PAGE 3 */
+
+#page3{
+background:radial-gradient(circle at center,#081328,#03070e 55%,#000);
+}
+
+.number25{
+font-family:Arial,sans-serif;
+font-size:clamp(110px,30vw,250px);
+font-weight:800;
+line-height:.85;
+color:#e7f2ff;
+text-shadow:0 0 15px #76b8ff,0 0 45px rgba(90,160,255,.7);
+}
+
+.bouquet{
+font-size:45px;
+margin:15px;
+}
+
+/* PAGE 4 */
+
+#page4{
+background:radial-gradient(circle at center,#17131b,#060507 60%,#000);
+}
+
+.wish-page{
+max-height:90vh;
+overflow-y:auto;
+padding:20px;
+}
+
+.wish-text{
+text-align:left;
+max-height:55vh;
+overflow-y:auto;
+padding:5px 12px;
+}
+
+.wish-text p{
+font-size:16px;
+color:#eee;
+}
+
+/* FINAL PAGE */
+
+#page5{
+background:radial-gradient(circle at center,#15111a,#030303);
+}
+
+.final-page{
+max-height:92vh;
+overflow-y:auto;
+padding:20px;
+}
+
+.final-text{
+text-align:left;
+max-height:55vh;
+overflow-y:auto;
+padding:5px 14px;
+}
+
+.final-text p{
+font-size:16px;
+line-height:1.85;
+color:#eee;
+}
+
+.final-text .ending{
+text-align:center;
+font-size:19px;
+margin-top:30px;
+}
+
+.final-heart{
+font-size:42px;
+}
+
+/* TWO PHOTOS - LAST ONLY */
+
+.final-photos{
+display:flex;
+gap:12px;
+width:min(92vw,650px);
+margin:25px auto;
+}
+
+.final-photo{
+width:50%;
+height:330px;
+border-radius:22px;
+overflow:hidden;
+background:#111;
+border:1px dashed rgba(255,255,255,.3);
+}
+
+.final-photo img{
+width:100%;
+height:100%;
+object-fit:cover;
+}
+
+.photo-placeholder{
+height:100%;
+display:flex;
+align-items:center;
+justify-content:center;
+color:#777;
+font-family:Arial,sans-serif;
+}
+
+@keyframes pageIn{
+from{opacity:0;transform:scale(1.02)}
+to{opacity:1;transform:scale(1)}
+}
+
+@keyframes heartBlink{
+0%,100%{opacity:1;transform:scale(1)}
+50%{opacity:.25;transform:scale(.92)}
+}
+
+@keyframes pandaFloat{
+0%,100%{transform:translateY(0)}
+50%{transform:translateY(-8px)}
+}
+
+@media(max-width:600px){
+.page{padding:18px}
+.panda{font-size:35px}
+.wish-text p,.final-text p{font-size:15px}
+.final-photo{height:280px}
+}
+</style>
+</head>
+
+<body>
+
+<!-- PASSWORD -->
+
+<div class="password-screen" id="passwordScreen">
+
+<div class="password-box">
+
+<div class="lock">🔐</div>
+
+<div class="small-title">
+A private little surprise
+</div>
+
+<h1>For You ❤️</h1>
+
+<p>
+Enter the password to open your birthday surprise.
+</p>
+
+<input
+type="password"
+id="password"
+placeholder="Enter password"
+>
+
+<br>
+
+<button onclick="checkPassword()">
+Unlock ✨
+</button>
+
+<div class="error" id="error">
+Wrong password. Try again 🤍
+</div>
+
+</div>
+
+</div>
+
+
+<!-- PAGE 1 -->
+
+<section class="page active" id="page1">
+
+<div class="panda one">🐼</div>
+<div class="panda two">🐼</div>
+<div class="panda three">🐼</div>
+<div class="panda four">🐼</div>
+
+<div class="content">
+
+<div class="small-title">
+A little surprise
+</div>
+
+<div class="surprise-title">
+Surprise
+</div>
+
+<div class="heart">
+♥
+</div>
+
+<p>
+Before you open this...
+</p>
+
+<p>
+Give me one big smile. 😊
+</p>
+
+<button onclick="goToPage(2)">
+Click to open ✨
+</button>
+
+</div>
+
+</section>
+
+
+<!-- PAGE 2 -->
+
+<section class="page" id="page2">
+
+<div class="content">
+
+<div class="small-title">
+Wait a little...
+</div>
+
+<div class="number24" id="number24">
+24
+</div>
+
+<div class="wait-text">
+ONE STEP TO NEXT...
+</div>
+
+<button onclick="reveal25()">
+Click here ❤️
+</button>
+
+</div>
+
+</section>
+
+
+<!-- PAGE 3 -->
+
+<section class="page" id="page3">
+
+<div class="content">
+
+<div class="small-title">
+A special number
+</div>
+
+<div class="bouquet">
+🌸 🌷 🌸 🌼 🌷
+</div>
+
+<div class="number25">
+25
+</div>
+
+<h2>
+Happy Birthday, Gautham 🎂
+</h2>
+
+<button onclick="goToPage(4)">
+A little wish for you →
+</button>
+
+</div>
+
+</section>
+
+
+<!-- PAGE 4 -->
+
+<section class="page" id="page4">
+
+<div class="content wish-page">
+
+<div class="small-title">
+From my heart
+</div>
+
+<h2>
+Happy Birthday 🤍
+</h2>
+
+<div class="wish-text">
+
+<p><strong>Hi Gautham,</strong></p>
+
+<p>
+First of all… <strong>Happy Birthday!</strong> 🎂❤️
+</p>
+
+<p>
+I really hope this birthday feels a little more special to you.
+After everything, I genuinely hope you get to celebrate this one
+with a happy heart — without any headaches, worries, or anything
+that takes away from your happiness.
+</p>
+
+<p>
+I hope every little wish you have, every dream you are carrying,
+and everything you truly want from life slowly finds its way to you.
+✨
+</p>
+
+<p>
+And somehow, even the date itself feels special…
+<strong>25 on the 25th.</strong> 🤍
+</p>
+
+<p>
+I had actually started planning this birthday months ago.
+The gift, this little surprise, the wishes… everything.
+I had imagined doing it in a completely different way.
+</p>
+
+<p>
+But life happened, things changed, and somehow it didn't turn out
+the way I had once imagined.
+</p>
+
+<p>
+And that's okay.
+<strong>I managed.</strong>
+</p>
+
+<p>
+Maybe this is a little late, maybe it's not exactly what I had planned…
+but I still wanted to give you something. Not because I expect anything
+from you, and not because I want to bring back anything that has already changed.
+</p>
+
+<p>
+Just because, once upon a time,
+<strong>you were someone very special to me.</strong>
+</p>
+
+<p>
+And some memories don't simply disappear because people change
+or paths become different.
+</p>
+
+<p>
+If I ever disturbed your peace, took up too much of your time,
+or made things difficult for you in any way,
+<strong>I'm sorry.</strong>
+</p>
+
+<p>
+And if someday you ever wonder why I became distant,
+I hope you remember that sometimes people don't leave
+because they stopped caring.
+<br><br>
+<strong>
+Sometimes they leave because caring started hurting more than staying.
+</strong>
+</p>
+
+<p>
+Still, I don't want this birthday to carry any sadness.
+Today is yours. So just be happy. Smile. Enjoy your day.
+</p>
+
+<p>
+<strong>Happy 25th Birthday, Gautham.</strong> 🎂
+</p>
+
+<p>
+Take care. Keep smiling. And be happy. Always. 🤍
+</p>
+
+</div>
+
+<button onclick="goToPage(5)">
+Continue →
+</button>
+
+</div>
+
+</section>
+
+
+<!-- FINAL PAGE -->
+
+<section class="page" id="page5">
+
+<div class="content final-page">
+
+<div class="final-heart">
+🤍
+</div>
+
+<div class="small-title">
+One last little thing
+</div>
+
+<div class="final-text">
+
+<p>
+Njan ee birthday surprise plan cheyyumbol,
+actually ente mind-il vere oru idea aayirunnu.
+</p>
+
+<p>
+Nammude photos, old videos moments okke cherthu oru 
+video undakkan aayirunnu ente plan.
+</p>
+
+<p>
+Athinu vendi njan  video create cheythu.
+Pakshe ippozhathe situations kond,
+athu upload cheyyan ente manassinu pattiyilla.
+</p>
+
+<p>
+Nammude photosum memoriesum veendum eduthu
+ittu nine uncomfortable akkan thonnilla.
+</p>
+
+<p>
+Nammal ith nirthiyathinu shesham,
+Apollum njan chinthichittundu…
+nee enne kurichu chinthikkarundo,
+njan evideya, engane aanu,
+enthaanu ente life-il nadakkunnathu ennokke
+nee ariyan sramichittundo ennu.
+</p>
+
+<p>
+Hopefully there is no chance..nan veendum connect cheyyan sramichittundu.
+Pakshe ella sourceum njn thane cut cheythath kond  pinne i can't.
+</p>
+
+<p>
+Maybe njan reach out cheyyathath kond aayirikkam.
+Maybe nee ente situation arinjirunnilla.
+Maybe nammal randuperum aa samayath
+different places-il aayirunnu.
+</p>
+
+<p>
+Enthayalum ippo njan athine kurichu overthink cheyyan
+agrahikkunnilla.
+<strong>It's okay.</strong>
+</p>
+
+<p>
+Nee ninte life-il happy aayittu pokanam.
+I am also trying that..
+Slowly, njanum move forward cheyyunnundu.
+</p>
+
+<p>
+God-ilum karma-yilum enikku vishwasam undu.
+Life chilappol nammal expect cheyyatha reethiyil
+things nadathum ennu njan vishwasikkunnu.
+</p>
+
+<p>
+Athukond one last time eppozhengilum,
+evideyengilum vechu nammal strangers pole meet cheyatee…
+</p>
+
+<p>
+Maybe nammal samsarikkum.
+Maybe samsarikkilla.
+Maybe ninte character vechu meet cheyaan chance illa.
+</p>
+
+<p>
+Whatever happens, it's okay. 🤍
+</p>
+
+<p>
+Nee ee message eppozhaanu kaanunnathu ennu enikku ariyilla.
+Birthday day aayirikkam,
+kurachu days kazhinjaayirikkam,
+allenkil kure naal kazhinju aayirikkam.
+</p>
+
+<p>
+Eppozhaayalum,
+ithu vayikkumbol nee happy aayirikkane
+ennu mathram njan wish cheyyunnu.
+</p>
+
+<p>
+Ithokke vayichu old things orthu sad aakenda.
+Ninte birthday aanu. Ithinu vendi njan masangal ayi coding 
+padich oru paadu pani eduthath konda ayichee this is my last wish..🥲
+sorry for disturbing..   
+<strong>Just enjoy your day.</strong> 😊
+</p>
+
+<p>
+Thank you for all the memories,
+all the little moments,
+and for being a part of my life.
+</p>
+
+<p>
+Thank you for giving me your time
+to open this little surprise
+and read everything I wanted to say.
+</p>
+
+<p>
+Ninakku life-il orupadu happiness,
+peace, success,
+and beautiful moments undaakatte.
+</p>
+
+<p class="ending">
+
+<strong>
+Take care, Gautham. 🤍
+</strong>
+
+<br><br>
+
+Keep smiling.<br>
+Enjoy your life.<br>
+Be happy.
+
+<br><br>
+
+<strong>
+And who knows…
+maybe life will surprise us someday. ✨
+</strong>
+
+<br><br>
+
+<strong>
+Happy Birthday once again. 🎂❤️
+</strong>
+
+</p>
+
+</div>
+
+
+<!-- 2 PHOTOS ONLY -->
+
+<div class="final-photos">
+
+<div class="final-photo">
+
+<!-- LATER replace this with your first photo -->
+<img src="photos/photo1.jpg" alt="Memory 1">
+
+</div>
+
+<div class="final-photo">
+
+<!-- LATER replace this with your second photo -->
+<img src="photos/photo2.jpg" alt="Memory 2">
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<script>
+
+const PASSWORD = "25082001";
+
+function checkPassword(){
+
+const entered =
+document.getElementById("password").value;
+
+const error =
+document.getElementById("error");
+
+if(entered === PASSWORD){
+
+document.getElementById("passwordScreen").style.display="none";
+
+}else{
+
+error.style.display="block";
+
+document.getElementById("password").value="";
+
+setTimeout(function(){
+
+error.style.display="none";
+
+},2200);
+
+}
+
+}
+
+
+function goToPage(pageNumber){
+
+document
+.querySelectorAll(".page")
+.forEach(function(page){
+
+page.classList.remove("active");
+
+});
+
+const next =
+document.getElementById("page"+pageNumber);
+
+if(next){
+
+next.classList.add("active");
+
+}
+
+}
+
+
+function reveal25(){
+
+const number =
+document.getElementById("number24");
+
+number.style.transition="all .6s ease";
+
+number.style.transform="scale(.2)";
+
+number.style.opacity="0";
+
+setTimeout(function(){
+
+number.innerHTML="25";
+
+number.style.color="#fff";
+
+number.style.textShadow=
+"0 0 15px #76b8ff,0 0 45px rgba(90,160,255,.8)";
+
+number.style.transform="scale(1.15)";
+
+number.style.opacity="1";
+
+setTimeout(function(){
+
+goToPage(3);
+
+},1000);
+
+},600);
+
+}
+
+</script>
+
+</body>
+</html>
